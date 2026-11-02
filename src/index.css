@@ -9,6 +9,32 @@ body,
     padding: 0;
 }
 
+/* ─── Custom Scrollbar ──────────────────────────────────── */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(52, 211, 153, 0.2);
+    border-radius: 99px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(52, 211, 153, 0.4);
+}
+
+/* ─── Line Clamp ────────────────────────────────────────── */
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
 /* ─── Luxury Light Sweep ────────────────────────────────── */
 @keyframes luxurySweep {
     0% {
@@ -36,7 +62,6 @@ body,
     inset: 0;
     pointer-events: none;
     z-index: 999;
-    /* above everything */
     overflow: hidden;
 }
 
@@ -50,14 +75,14 @@ body,
     height: 120%;
     background: linear-gradient(90deg,
             transparent 0%,
-            rgba(255, 255, 255, 0.04) 15%,
-            rgba(255, 255, 255, 0.18) 45%,
-            rgba(220, 225, 255, 0.22) 50%,
-            rgba(255, 255, 255, 0.18) 55%,
-            rgba(255, 255, 255, 0.04) 85%,
+            rgba(255, 255, 255, 0.03) 15%,
+            rgba(255, 255, 255, 0.12) 45%,
+            rgba(220, 255, 230, 0.15) 50%,
+            rgba(255, 255, 255, 0.12) 55%,
+            rgba(255, 255, 255, 0.03) 85%,
             transparent 100%);
     filter: blur(36px);
-    animation: luxurySweep 12s ease-in-out infinite;
+    animation: luxurySweep 14s ease-in-out infinite;
     animation-delay: 0s;
     will-change: transform;
 }
@@ -71,4 +96,20 @@ body,
     background: radial-gradient(ellipse at center,
             transparent 35%,
             rgba(0, 0, 0, 0.75) 100%);
+}
+
+/* ─── Animate In Utilities ──────────────────────────────── */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.5s ease forwards;
 }
